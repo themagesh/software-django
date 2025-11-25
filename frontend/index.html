@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Task Analyzer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Smart Task Analyzer</h1>
+      <p class="subtitle">Score and prioritize work with configurable strategies.</p>
+    </header>
+
+    <section class="strategy-panel">
+      <div class="field">
+        <label for="strategySelect">Scoring Strategy</label>
+        <select id="strategySelect">
+          <option value="smart">Smart Balance</option>
+          <option value="deadline">Deadline Driven</option>
+          <option value="impact">High Impact</option>
+          <option value="fast">Fastest Wins</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="apiBaseInput">API Base URL</label>
+        <input id="apiBaseInput" type="text" value="http://localhost:8000" />
+      </div>
+      <div class="actions">
+        <button id="analyzeBtn">Analyze Tasks</button>
+        <button id="suggestBtn" class="secondary">Get Suggestions</button>
+      </div>
+    </section>
+
+    <main class="layout">
+      <section class="card">
+        <h2>Add Individual Task</h2>
+        <form id="taskForm">
+          <div class="form-grid">
+            <label>
+              Task ID
+              <input name="id" required />
+            </label>
+            <label>
+              Title
+              <input name="title" required />
+            </label>
+            <label>
+              Due Date
+              <input type="date" name="due_date" />
+            </label>
+            <label>
+              Estimated Hours
+              <input type="number" name="estimated_hours" min="0" step="0.5" required />
+            </label>
+            <label>
+              Importance (1-10)
+              <input type="number" name="importance" min="1" max="10" required />
+            </label>
+            <label>
+              Dependencies (comma separated)
+              <input name="dependencies" placeholder="task-1, task-2" />
+            </label>
+          </div>
+          <button type="submit">Add Task</button>
+        </form>
+
+        <div class="current-tasks">
+          <div class="section-header">
+            <h3>Current Tasks (<span id="taskCount">0</span>)</h3>
+            <button id="clearTasks" class="link">Clear</button>
+          </div>
+          <ul id="taskList"></ul>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Bulk JSON Import</h2>
+        <p>Paste an array of tasks; it will replace the current list.</p>
+        <textarea id="jsonInput" rows="12" placeholder='[{"id": "task-1", ...}]'></textarea>
+        <button id="loadJsonBtn" class="secondary">Load JSON</button>
+        <p class="hint">
+          Required keys: <code>id</code>, <code>title</code>, <code>estimated_hours</code>,
+          <code>importance</code>. Optional: <code>due_date</code>, <code>dependencies</code>.
+        </p>
+      </section>
+    </main>
+
+    <section class="card results-card">
+      <div class="section-header">
+        <h2>Results</h2>
+        <span id="statusText"></span>
+      </div>
+      <div id="results"></div>
+    </section>
+
+    <template id="taskTemplate">
+      <li class="task-row">
+        <div>
+          <strong class="task-title"></strong>
+          <span class="task-meta"></span>
+        </div>
+        <button class="link remove-task">Remove</button>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
